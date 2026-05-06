@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="one" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L0,10" stroke="#4338ca" stroke-width="2" fill="none"/>
+      <path d="M4,0 L4,10" stroke="#4338ca" stroke-width="2" fill="none"/>
+    </marker>
+    <marker id="many" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+      <path d="M0,7 L13,0 M0,7 L13,14 M0,7 L13,7" stroke="#4338ca" stroke-width="2" fill="none"/>
+    </marker>
+    <style>
+      .title    { font-size: 30px; font-weight: 700; fill: #1f1235; }
+      .subtitle { font-size: 14px; fill: #6b6485; }
+      .entity   { fill: #ffffff; stroke: #4338ca; stroke-width: 2; rx: 10; ry: 10; }
+      .header   { fill: #4338ca; rx: 10; ry: 10; }
+      .header-text { fill: #ffffff; font-weight: 700; font-size: 16px; }
+      .pk       { fill: #fde68a; }
+      .fk       { fill: #ddd6fe; }
+      .field    { font-size: 12px; fill: #1f1235; }
+      .keyfield { font-size: 12px; font-weight: 700; fill: #1f1235; }
+      .relline  { stroke: #4338ca; stroke-width: 2; fill: none; }
+      .relabel  { font-size: 11px; fill: #4338ca; font-weight: 600; }
+      .legend   { fill: #ffffff; stroke: #d4d0e2; stroke-width: 1; rx: 8; ry: 8; }
+    </style>
+  </defs>
+
+  <!-- Page title -->
+  <text x="40"  y="42" class="title">Sewing Shop Management System — ERD</text>
+  <text x="40"  y="64" class="subtitle">10 entities · normalized to 3NF · MySQL / Django ORM</text>
+
+  <!-- ============================================================== -->
+  <!-- CUSTOMER -->
+  <g transform="translate(40,110)">
+    <rect class="entity" width="220" height="186"/>
+    <rect class="header" width="220" height="34"/>
+    <text class="header-text" x="14" y="22">Customer</text>
+    <rect class="pk" x="2" y="36" width="216" height="22" rx="0"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <text class="field" x="10"  y="74">first_name : VARCHAR(100)</text>
+    <text class="field" x="10"  y="91">last_name  : VARCHAR(100)</text>
+    <text class="field" x="10" y="108">email      : VARCHAR(255) UQ</text>
+    <text class="field" x="10" y="125">phone      : VARCHAR(30)</text>
+    <text class="field" x="10" y="142">address    : TEXT</text>
+    <text class="field" x="10" y="159">notes      : TEXT</text>
+    <text class="field" x="10" y="176">created_at, updated_at</text>
+  </g>
+
+  <!-- ORDER -->
+  <g transform="translate(330,110)">
+    <rect class="entity" width="240" height="220"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">Order</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  customer_id → Customer</text>
+    <text class="field" x="10"  y="96">order_date : DATE</text>
+    <text class="field" x="10" y="113">due_date   : DATE</text>
+    <text class="field" x="10" y="130">status     : ENUM (received…)</text>
+    <text class="field" x="10" y="147">is_urgent  : BOOL</text>
+    <text class="field" x="10" y="164">observations : TEXT</text>
+    <text class="field" x="10" y="181">created_at, updated_at</text>
+    <text class="field" x="10" y="204">indexes: status, due_date</text>
+  </g>
+
+  <!-- GARMENT -->
+  <g transform="translate(640,110)">
+    <rect class="entity" width="240" height="220"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">Garment</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  order_id → Order</text>
+    <text class="field" x="10"  y="96">garment_type : VARCHAR(150)</text>
+    <text class="field" x="10" y="113">description  : TEXT</text>
+    <text class="field" x="10" y="130">fabric       : VARCHAR(200)</text>
+    <text class="field" x="10" y="147">color        : VARCHAR(100)</text>
+    <text class="field" x="10" y="164">design_notes : TEXT</text>
+    <text class="field" x="10" y="181">quantity     : UINT</text>
+    <text class="field" x="10" y="198">unit_price   : DECIMAL(10,2)</text>
+    <text class="field" x="10" y="215">created_at, updated_at</text>
+  </g>
+
+  <!-- MEASUREMENT -->
+  <g transform="translate(950,110)">
+    <rect class="entity" width="240" height="220"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">Measurement</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  garment_id → Garment  (UQ)</text>
+    <text class="field" x="10"  y="96">bust, waist, hips</text>
+    <text class="field" x="10" y="113">shoulder_width</text>
+    <text class="field" x="10" y="130">sleeve_length, inseam</text>
+    <text class="field" x="10" y="147">body_length, neck</text>
+    <text class="field" x="10" y="164">additional_notes : TEXT</text>
+    <text class="field" x="10" y="181">measured_at : DATETIME</text>
+    <text class="field" x="10" y="206">— one set per garment (1:1)</text>
+  </g>
+
+  <!-- WORK TICKET -->
+  <g transform="translate(640,400)">
+    <rect class="entity" width="240" height="220"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">WorkTicket</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  garment_id → Garment (UQ)</text>
+    <rect class="fk" x="2" y="80" width="236" height="22"/>
+    <text class="keyfield" x="10" y="95">FK  assigned_to_id → Employee</text>
+    <text class="field" x="10" y="118">priority      : ENUM</text>
+    <text class="field" x="10" y="135">current_stage : ENUM</text>
+    <text class="field" x="10" y="152">deadline      : DATE</text>
+    <text class="field" x="10" y="169">notes         : TEXT</text>
+    <text class="field" x="10" y="186">created_at, updated_at</text>
+    <text class="field" x="10" y="208">indexes: stage, priority</text>
+  </g>
+
+  <!-- STAGE HISTORY -->
+  <g transform="translate(950,400)">
+    <rect class="entity" width="240" height="180"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">StageHistory</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  ticket_id → WorkTicket</text>
+    <rect class="fk" x="2" y="80" width="236" height="22"/>
+    <text class="keyfield" x="10" y="95">FK  changed_by_id → Employee</text>
+    <text class="field" x="10" y="118">stage      : ENUM</text>
+    <text class="field" x="10" y="135">notes      : TEXT</text>
+    <text class="field" x="10" y="152">changed_at : DATETIME</text>
+    <text class="field" x="10" y="172">— audit trail (1 ticket : N)</text>
+  </g>
+
+  <!-- TICKET MATERIAL (junction) -->
+  <g transform="translate(330,400)">
+    <rect class="entity" width="240" height="180"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">TicketMaterial</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  ticket_id   → WorkTicket</text>
+    <rect class="fk" x="2" y="80" width="236" height="22"/>
+    <text class="keyfield" x="10" y="95">FK  material_id → Material</text>
+    <text class="field" x="10" y="118">quantity_used : DECIMAL</text>
+    <text class="field" x="10" y="135">notes         : TEXT</text>
+    <text class="field" x="10" y="160">— M:N junction (UQ ticket+material)</text>
+  </g>
+
+  <!-- MATERIAL -->
+  <g transform="translate(40,400)">
+    <rect class="entity" width="220" height="200"/>
+    <rect class="header" width="220" height="34"/>
+    <text class="header-text" x="14" y="22">Material</text>
+    <rect class="pk" x="2" y="36" width="216" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <text class="field" x="10"  y="74">name           : VARCHAR(200)</text>
+    <text class="field" x="10"  y="91">description    : TEXT</text>
+    <text class="field" x="10" y="108">color          : VARCHAR(100)</text>
+    <text class="field" x="10" y="125">stock_quantity : DECIMAL</text>
+    <text class="field" x="10" y="142">unit           : VARCHAR(30)</text>
+    <text class="field" x="10" y="159">cost_per_unit  : DECIMAL</text>
+    <text class="field" x="10" y="176">created_at, updated_at</text>
+  </g>
+
+  <!-- EMPLOYEE -->
+  <g transform="translate(950,690)">
+    <rect class="entity" width="240" height="200"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">Employee</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <text class="field" x="10"  y="74">first_name : VARCHAR(100)</text>
+    <text class="field" x="10"  y="91">last_name  : VARCHAR(100)</text>
+    <text class="field" x="10" y="108">role       : VARCHAR(100)</text>
+    <text class="field" x="10" y="125">email      : VARCHAR(255) UQ</text>
+    <text class="field" x="10" y="142">phone      : VARCHAR(30)</text>
+    <text class="field" x="10" y="159">is_active  : BOOL</text>
+    <text class="field" x="10" y="176">created_at, updated_at</text>
+  </g>
+
+  <!-- DELIVERY -->
+  <g transform="translate(330,690)">
+    <rect class="entity" width="240" height="220"/>
+    <rect class="header" width="240" height="34"/>
+    <text class="header-text" x="14" y="22">Delivery</text>
+    <rect class="pk" x="2" y="36" width="236" height="22"/>
+    <text class="keyfield" x="10" y="51">PK  id : BIGINT</text>
+    <rect class="fk" x="2" y="58" width="236" height="22"/>
+    <text class="keyfield" x="10" y="73">FK  order_id → Order</text>
+    <rect class="fk" x="2" y="80" width="236" height="22"/>
+    <text class="keyfield" x="10" y="95">FK  staff_id → Employee</text>
+    <text class="field" x="10" y="118">delivery_date : DATETIME</text>
+    <text class="field" x="10" y="135">received_by   : VARCHAR(200)</text>
+    <text class="field" x="10" y="152">method        : ENUM</text>
+    <text class="field" x="10" y="169">observations  : TEXT</text>
+    <text class="field" x="10" y="186">missed_pickup : BOOL</text>
+    <text class="field" x="10" y="203">created_at</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- Relationship lines -->
+
+  <!-- Customer 1 — N Order -->
+  <path class="relline" d="M260,200 L330,200" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="relabel" x="266" y="194">1 — N  has</text>
+
+  <!-- Order 1 — N Garment -->
+  <path class="relline" d="M570,200 L640,200" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="relabel" x="576" y="194">1 — N  contains</text>
+
+  <!-- Garment 1 — 1 Measurement -->
+  <path class="relline" d="M880,200 L950,200" marker-start="url(#one)" marker-end="url(#one)"/>
+  <text class="relabel" x="886" y="194">1 — 1</text>
+
+  <!-- Garment 1 — 1 WorkTicket -->
+  <path class="relline" d="M760,330 L760,400" marker-start="url(#one)" marker-end="url(#one)"/>
+  <text class="relabel" x="765" y="370">1 — 1</text>
+
+  <!-- WorkTicket 1 — N StageHistory -->
+  <path class="relline" d="M880,490 L950,490" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="relabel" x="886" y="484">1 — N  audit</text>
+
+  <!-- WorkTicket 1 — N TicketMaterial — N Material -->
+  <path class="relline" d="M640,490 L570,490" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="relabel" x="575" y="484">1 — N</text>
+  <path class="relline" d="M330,490 L260,490" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text class="relabel" x="266" y="484">N — 1</text>
+
+  <!-- Order 1 — N Delivery -->
+  <path class="relline" d="M450,330 L450,690" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text class="relabel" x="456" y="510">1 — N  delivery for</text>
+
+  <!-- Delivery N — 1 Employee (staff) -->
+  <path class="relline" d="M570,800 L950,800" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text class="relabel" x="700" y="794">N — 1  handled by (SET NULL)</text>
+
+  <!-- WorkTicket N — 1 Employee (assigned_to) -->
+  <path class="relline" d="M880,510 Q1100,580 1070,690" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text class="relabel" x="1010" y="600">N — 1  assigned to</text>
+
+  <!-- StageHistory N — 1 Employee (changed_by) -->
+  <path class="relline" d="M1070,580 L1070,690" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text class="relabel" x="1080" y="640">N — 1</text>
+
+  <!-- ============================================================== -->
+  <!-- Legend -->
+  <g transform="translate(1230,110)">
+    <rect class="legend" width="330" height="240"/>
+    <text x="14" y="26" font-weight="700" fill="#1f1235" font-size="14">Legend</text>
+
+    <rect class="header" x="14" y="44" width="50" height="20"/>
+    <text x="74" y="59" font-size="12" fill="#1f1235">Entity / table header</text>
+
+    <rect class="pk" x="14" y="74" width="50" height="20"/>
+    <text x="74" y="89" font-size="12" fill="#1f1235">PK — primary key</text>
+
+    <rect class="fk" x="14" y="104" width="50" height="20"/>
+    <text x="74" y="119" font-size="12" fill="#1f1235">FK — foreign key</text>
+
+    <line x1="14" y1="146" x2="64" y2="146" class="relline" marker-start="url(#one)" marker-end="url(#one)"/>
+    <text x="74" y="150" font-size="12" fill="#1f1235">1 — 1 relationship</text>
+
+    <line x1="14" y1="172" x2="64" y2="172" class="relline" marker-start="url(#one)" marker-end="url(#many)"/>
+    <text x="74" y="176" font-size="12" fill="#1f1235">1 — N relationship</text>
+
+    <line x1="14" y1="198" x2="64" y2="198" class="relline" marker-start="url(#many)" marker-end="url(#many)"/>
+    <text x="74" y="202" font-size="12" fill="#1f1235">N — N (via junction)</text>
+
+    <text x="14" y="226" font-size="11" fill="#6b6485">UQ = unique constraint</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="1050" class="subtitle">Authors: Dominic Potec · Ali Al-Shaheeb · Ana Pintilie  —  Sewing Shop Management System</text>
+</svg>

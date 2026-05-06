@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sewing Shop · Operations dashboard</title>
+<style>
+  :root {
+    --bg: #f6f5fb;
+    --card: #ffffff;
+    --ink: #1f1235;
+    --muted: #6b6485;
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --warn: #f59e0b;
+    --danger: #dc2626;
+    --ok: #16a34a;
+    --border: #e7e3f1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 24px 32px;
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    color: #fff;
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p  { margin: 0; opacity: 0.85; }
+  main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
+  .grid { display: grid; gap: 16px; }
+  .kpis { grid-template-columns: repeat(5, 1fr); margin-bottom: 24px; }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .kpi .label { color: var(--muted); font-size: 12px;
+                 text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .kpi.warn .value   { color: var(--warn); }
+  .kpi.danger .value { color: var(--danger); }
+  .kpi.ok .value     { color: var(--ok); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--muted);
+             text-transform: uppercase; letter-spacing: .05em; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px;
+       text-transform: uppercase; letter-spacing: .04em; }
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .pill.red    { background: #fee2e2; color: #991b1b; }
+  .pill.amber  { background: #fef3c7; color: #92400e; }
+  .pill.green  { background: #dcfce7; color: #166534; }
+  footer { color: var(--muted); padding: 24px 32px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sewing Shop · operations dashboard</h1>
+  <p>{{ today|date:"l, j F Y" }}</p>
+</header>
+
+<main>
+  <section class="grid kpis">
+    <div class="kpi"><div class="label">Pending</div><div class="value">{{ kpis.pending }}</div></div>
+    <div class="kpi warn"><div class="label">In production</div><div class="value">{{ kpis.production }}</div></div>
+    <div class="kpi ok"><div class="label">Completed</div><div class="value">{{ kpis.completed }}</div></div>
+    <div class="kpi ok"><div class="label">Delivered</div><div class="value">{{ kpis.delivered }}</div></div>
+    <div class="kpi danger"><div class="label">Overdue</div><div class="value">{{ kpis.overdue }}</div></div>
+  </section>
+
+  <section class="row">
+    <div class="card">
+      <h2>Overdue orders</h2>
+      {% if overdue_orders %}
+        <table>
+          <tr><th>#</th><th>Customer</th><th>Due</th><th>Status</th></tr>
+          {% for o in overdue_orders %}
+            <tr>
+              <td>#{{ o.id }}</td>
+              <td>{{ o.customer }}</td>
+              <td>{{ o.due_date }}</td>
+              <td><span class="pill red">{{ o.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}<p>No overdue orders. 🎉</p>{% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Currently in production</h2>
+      {% if in_production %}
+        <table>
+          <tr><th>#</th><th>Customer</th><th>Order date</th><th>Due</th></tr>
+          {% for o in in_production %}
+            <tr>
+              <td>#{{ o.id }}</td>
+              <td>{{ o.customer }}</td>
+              <td>{{ o.order_date }}</td>
+              <td>{{ o.due_date|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}<p>Nothing on the floor right now.</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="row" style="margin-top:16px;">
+    <div class="card">
+      <h2>Tickets by stage</h2>
+      <table>
+        <tr><th>Stage</th><th style="text-align:right">Count</th></tr>
+        {% for row in ticket_summary %}
+          <tr>
+            <td>{{ stage_choices|default_if_none:""|stringformat:"s" }}{{ row.current_stage }}</td>
+            <td style="text-align:right"><span class="pill amber">{{ row.n }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2">No tickets yet.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Top customers (by order count)</h2>
+      <table>
+        <tr><th>Customer</th><th style="text-align:right">Orders</th></tr>
+        {% for c in top_customers %}
+          <tr>
+            <td>{{ c }}</td>
+            <td style="text-align:right"><span class="pill">{{ c.n }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2">No customers yet.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>Sewing Shop Management System · built with Django + Django Unfold</footer>
+</body>
+</html>
